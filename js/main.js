@@ -1,231 +1,397 @@
 /* =========================================================
-   Romantic Christmas & New Year Love Letter - JS Logic
+   For Elyza — 5-Chapter Interactive Digital Gift Logic
    ========================================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  initEnvelopeIntro();
-  initFairyLights();
-  initFloatingStars();
   if (!prefersReducedMotion) {
-    initSnowfall();
+    initAmbientParticles();
   }
-  initScrollReveal();
-  initCountdown();
-  initFireworks(prefersReducedMotion);
-  initFlipCards();
-  initGallery();
+  const fireworks = initFireworks(prefersReducedMotion);
+  initStoryNavigation(fireworks);
+  initEnvelope();
+  initScrapbook();
   initMusicPlayer();
-  initSweetInteractions();
 });
 
-/* 1. Sealed Love Letter Intro */
-function initEnvelopeIntro() {
-  const loader = document.getElementById('intro-loader');
-  const openBtn = document.getElementById('open-envelope-btn');
-  const sealBtn = document.getElementById('unseal-btn');
-  if (!loader) return;
-
-  const openLetter = () => loader.classList.add('is-hidden');
-
-  openBtn?.addEventListener('click', openLetter);
-  sealBtn?.addEventListener('click', openLetter);
-  sealBtn?.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      openLetter();
-    }
-  });
-}
-
-/* 2. Warm Fairy Lights */
-function initFairyLights() {
-  const strand = document.getElementById('light-strand');
-  if (!strand) return;
-
-  const colors = ['warm', 'rose', 'pearl'];
-  const count = window.innerWidth < 576 ? 14 : 26;
-  const fragment = document.createDocumentFragment();
-
-  for (let i = 0; i < count; i++) {
-    const bulb = document.createElement('li');
-    bulb.className = `light-bulb ${colors[i % colors.length]}`;
-    fragment.appendChild(bulb);
-  }
-  strand.appendChild(fragment);
-}
-
-/* 3. Floating Golden Stars */
-function initFloatingStars() {
-  const layer = document.getElementById('stars-layer');
-  if (!layer) return;
-
-  const starCount = window.innerWidth < 576 ? 14 : 24;
-  const fragment = document.createDocumentFragment();
-
-  for (let i = 0; i < starCount; i++) {
-    const star = document.createElement('span');
-    star.className = 'floating-star';
-    star.textContent = '✦';
-    star.style.left = `${Math.random() * 96 + 2}%`;
-    star.style.top = `${Math.random() * 92 + 4}%`;
-    star.style.fontSize = `${Math.random() * 11 + 9}px`;
-    star.style.setProperty('--dur', `${(Math.random() * 4 + 5).toFixed(1)}s`);
-    star.style.animationDelay = `${(Math.random() * 4).toFixed(1)}s`;
-    fragment.appendChild(star);
-  }
-  layer.appendChild(fragment);
-}
-
-/* 4. Gentle Falling Snow */
-function initSnowfall() {
-  const canvas = document.getElementById('snow-canvas');
+/* 1. Ambient Glowing Particles & Stars */
+function initAmbientParticles() {
+  const canvas = document.getElementById('particles-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
 
-  let width = (canvas.width = window.innerWidth);
-  let height = (canvas.height = window.innerHeight);
+  let w = (canvas.width = window.innerWidth);
+  let h = (canvas.height = window.innerHeight);
 
-  const flakeCount = width < 576 ? 40 : 75;
-  const flakes = Array.from({ length: flakeCount }, () => ({
-    x: Math.random() * width,
-    y: Math.random() * height,
-    r: Math.random() * 2.3 + 0.9,
-    speedY: Math.random() * 0.9 + 0.35,
-    speedX: Math.random() * 0.5 - 0.25,
-    opacity: Math.random() * 0.5 + 0.25,
+  const count = w < 576 ? 38 : 70;
+  const particles = Array.from({ length: count }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: Math.random() * 1.9 + 0.6,
+    vy: -(Math.random() * 0.35 + 0.12),
+    vx: Math.random() * 0.24 - 0.12,
+    alpha: Math.random() * 0.65 + 0.2,
+    gold: Math.random() > 0.38,
   }));
 
   window.addEventListener('resize', () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
   });
 
-  function draw() {
-    ctx.clearRect(0, 0, width, height);
-    for (const f of flakes) {
+  function loop() {
+    ctx.clearRect(0, 0, w, h);
+    for (const p of particles) {
       ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 249, 245, ${f.opacity})`;
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.gold
+        ? `rgba(253, 230, 138, ${p.alpha})`
+        : `rgba(249, 168, 212, ${p.alpha})`;
       ctx.fill();
 
-      f.y += f.speedY;
-      f.x += f.speedX;
-
-      if (f.y > height + 5) {
-        f.y = -5;
-        f.x = Math.random() * width;
+      p.y += p.vy;
+      p.x += p.vx;
+      if (p.y < -6) {
+        p.y = h + 6;
+        p.x = Math.random() * w;
       }
-      if (f.x > width + 5) f.x = -5;
-      if (f.x < -5) f.x = width + 5;
+      if (p.x > w + 6) p.x = -6;
+      if (p.x < -6) p.x = w + 6;
     }
-    requestAnimationFrame(draw);
+    requestAnimationFrame(loop);
   }
-
-  requestAnimationFrame(draw);
+  requestAnimationFrame(loop);
 }
 
-/* 5. Scroll Reveal */
-function initScrollReveal() {
-  const items = document.querySelectorAll('.reveal-on-scroll');
-  if (!items.length) return;
+/* 2. Chapter Navigation, Progress Indicator & Back Button */
+function initStoryNavigation(fireworks) {
+  let currentChapter = 1;
+  const totalChapters = 5;
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
+  const backBtn = document.getElementById('back-btn');
+  const labelEl = document.getElementById('chapter-label');
+  const dots = document.querySelectorAll('.p-dot');
+  const acceptBtn = document.getElementById('accept-gift-btn');
+  const replayBtn = document.getElementById('replay-story-btn');
+  const nextBtns = document.querySelectorAll('.next-chapter-btn');
+
+  function goToChapter(target) {
+    const next = Math.max(1, Math.min(totalChapters, Number(target)));
+    currentChapter = next;
+
+    for (let i = 1; i <= totalChapters; i++) {
+      const sec = document.getElementById(`chapter-${i}`);
+      if (!sec) continue;
+      if (i === next) {
+        sec.hidden = false;
+        sec.classList.add('is-active');
+      } else {
+        sec.hidden = true;
+        sec.classList.remove('is-active');
+      }
+    }
+
+    document.body.className = `theme-ch-${next}`;
+    if (labelEl) labelEl.textContent = `Chapter ${next} of ${totalChapters}`;
+
+    dots.forEach((dot) => {
+      const ch = Number(dot.dataset.chapter);
+      dot.classList.toggle('is-active', ch === next);
+      dot.classList.toggle('is-visited', ch < next);
+    });
+
+    if (backBtn) {
+      backBtn.classList.toggle('invisible', next === 1);
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (next === 5 && fireworks) {
+      setTimeout(() => fireworks.salvo(), 350);
+    }
+  }
+
+  acceptBtn?.addEventListener('click', () => goToChapter(2));
+  backBtn?.addEventListener('click', () => goToChapter(currentChapter - 1));
+  replayBtn?.addEventListener('click', () => goToChapter(1));
+
+  nextBtns.forEach((btn) => {
+    btn.addEventListener('click', () => goToChapter(btn.dataset.next));
+  });
+
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => goToChapter(dot.dataset.chapter));
+  });
+}
+
+/* 3. Chapter 2: Clickable Envelope */
+function initEnvelope() {
+  const envelopeCard = document.getElementById('envelope-card');
+  const envelopeWrapper = document.getElementById('envelope-wrapper');
+  const letterReveal = document.getElementById('letter-reveal');
+
+  if (!envelopeCard || !envelopeWrapper || !letterReveal) return;
+
+  function openEnvelope() {
+    envelopeCard.classList.add('is-opening');
+    setTimeout(() => {
+      envelopeWrapper.classList.add('d-none');
+      letterReveal.classList.remove('d-none');
+    }, 480);
+  }
+
+  envelopeCard.addEventListener('click', openEnvelope);
+  envelopeCard.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openEnvelope();
+    }
+  });
+}
+
+/* 4. Chapter 3: Polaroid Scrapbook with Persistent IndexedDB Storage */
+function initScrapbook() {
+  const grid = document.getElementById('scrapbook-grid');
+  const uploadInput = document.getElementById('photo-upload-input');
+  const modalEl = document.getElementById('lightboxModal');
+  const imgEl = document.getElementById('lightbox-img');
+  const captionEl = document.getElementById('lightbox-caption');
+  const counterEl = document.getElementById('lightbox-counter');
+  const prevBtn = document.getElementById('lightbox-prev');
+  const nextBtn = document.getElementById('lightbox-next');
+
+  if (!grid || !modalEl) return;
+
+  const defaultPhotos = [
+    { id: 'def-1', src: 'assets/images/0624f579-8a7b-47b4-8741-09d4936af46e.jpeg', caption: 'A moment worth keeping' },
+    { id: 'def-2', src: 'assets/images/0a9e0b0e-820d-45c5-a58d-bd9ebb695171.jpeg', caption: 'Your smile brightens everything' },
+    { id: 'def-3', src: 'assets/images/605d65a3-ebae-4689-a6fd-058813cf65a3.jpeg', caption: 'Ordinary days made special' },
+    { id: 'def-4', src: 'assets/images/725c18f2-d4c7-44de-803a-46e4145c28e1.jpeg', caption: 'One of my favorite memories' },
+    { id: 'def-5', src: 'assets/images/78027f99-66d6-4a11-b68b-0d708dd74b6e.jpeg', caption: 'Time stood still right here' },
+    { id: 'def-6', src: 'assets/images/89ca913f-ec3d-4b0c-a079-c71d84b326a7.jpeg', caption: 'Little moments, big meaning' },
+    { id: 'def-7', src: 'assets/images/b5d7ced7-c8ba-42e6-9e5c-42fa35464de0.jpeg', caption: 'Always grateful for this day' },
+    { id: 'def-8', src: 'assets/images/c0ffbcf1-5d4d-4a97-b765-b46922fc85cf.jpeg', caption: 'Cheers to 2026 memories' },
+    { id: 'def-9', src: 'assets/images/d6e7d876-47aa-4631-9828-5ca4a2939d92.jpeg', caption: 'Captured from the heart' },
+    { id: 'def-10', src: 'assets/images/f16dcf76-8cb5-4db7-afd2-0c5df69bf475.jpeg', caption: 'Here’s to more memories ahead' },
+  ];
+
+  const DB_NAME = 'elyza_scrapbook_db';
+  const STORE_NAME = 'photos';
+  let photos = [];
+  let currentIndex = 0;
+  const modal = new bootstrap.Modal(modalEl);
+
+  function openDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+          db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function loadAllPhotos() {
+    try {
+      const db = await openDB();
+      const items = await new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+
+      if (items.length === 0) {
+        for (let i = 0; i < defaultPhotos.length; i++) {
+          const item = { ...defaultPhotos[i], order: i };
+          await savePhotoItem(item);
+        }
+        photos = defaultPhotos.map((p, i) => ({ ...p, order: i }));
+      } else {
+        photos = items.sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+      }
+    } catch {
+      photos = [...defaultPhotos];
+    }
+    renderScrapbook();
+  }
+
+  async function savePhotoItem(item) {
+    try {
+      const db = await openDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(item);
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch {
+      // Fallback gracefully if IndexedDB is unavailable
+    }
+  }
+
+  function showLightbox(idx) {
+    if (!photos.length) return;
+    currentIndex = (idx + photos.length) % photos.length;
+    const item = photos[currentIndex];
+    imgEl.src = item.src;
+    imgEl.alt = item.caption;
+    captionEl.textContent = item.caption;
+    counterEl.textContent = `${currentIndex + 1} / ${photos.length}`;
+  }
+
+  function renderScrapbook() {
+    grid.innerHTML = '';
+    photos.forEach((photo, idx) => {
+      const card = document.createElement('div');
+      card.className = 'polaroid-card';
+
+      const tape = document.createElement('div');
+      tape.className = 'polaroid-tape';
+
+      const imgWrap = document.createElement('div');
+      imgWrap.className = 'polaroid-img-wrap';
+      imgWrap.setAttribute('role', 'button');
+      imgWrap.setAttribute('tabindex', '0');
+      imgWrap.setAttribute('aria-label', `Enlarge photo: ${photo.caption}`);
+
+      const img = document.createElement('img');
+      img.src = photo.src;
+      img.alt = photo.caption;
+      img.loading = 'lazy';
+      imgWrap.appendChild(img);
+
+      const open = () => {
+        showLightbox(idx);
+        modal.show();
+      };
+      imgWrap.addEventListener('click', open);
+      imgWrap.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          open();
         }
       });
-    },
-    { threshold: 0.12 }
-  );
 
-  items.forEach((el) => observer.observe(el));
-}
+      const captionRow = document.createElement('div');
+      captionRow.className = 'polaroid-caption-row';
 
-/* 6. Live New Year Countdown */
-function initCountdown() {
-  const daysEl = document.getElementById('cd-days');
-  const hoursEl = document.getElementById('cd-hours');
-  const minsEl = document.getElementById('cd-minutes');
-  const secsEl = document.getElementById('cd-seconds');
-  const heroTextEl = document.getElementById('hero-countdown-text');
-  const targetYearEl = document.getElementById('target-year');
-  const titleEl = document.getElementById('countdown-title');
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'polaroid-caption-input';
+      input.value = photo.caption;
+      input.maxLength = 70;
+      input.setAttribute('aria-label', 'Edit photo caption');
 
-  const nextYear = new Date().getFullYear() + 1;
-  if (targetYearEl) targetYearEl.textContent = String(nextYear);
-  const targetDate = new Date(nextYear, 0, 1, 0, 0, 0).getTime();
-  const pad = (n) => String(n).padStart(2, '0');
-
-  function update() {
-    const diff = targetDate - Date.now();
-    if (diff <= 0) {
-      if (titleEl) titleEl.textContent = `Happy New Year ${nextYear}, My Love!`;
-      if (heroTextEl) heroTextEl.textContent = `Happy New Year ${nextYear}, My Love!`;
-      [daysEl, hoursEl, minsEl, secsEl].forEach((el) => {
-        if (el) el.textContent = '00';
+      input.addEventListener('change', async () => {
+        const updated = input.value.trim() || 'Our special memory';
+        input.value = updated;
+        photo.caption = updated;
+        await savePhotoItem(photo);
       });
-      return;
-    }
 
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const mins = Math.floor((diff / (1000 * 60)) % 60);
-    const secs = Math.floor((diff / 1000) % 60);
-
-    if (daysEl) daysEl.textContent = pad(days);
-    if (hoursEl) hoursEl.textContent = pad(hours);
-    if (minsEl) minsEl.textContent = pad(mins);
-    if (secsEl) secsEl.textContent = pad(secs);
-    if (heroTextEl) {
-      heroTextEl.textContent = `${days}d ${pad(hours)}h ${pad(mins)}m ${pad(secs)}s until our ${nextYear}`;
-    }
+      captionRow.appendChild(input);
+      card.appendChild(tape);
+      card.appendChild(imgWrap);
+      card.appendChild(captionRow);
+      grid.appendChild(card);
+    });
   }
 
-  update();
-  setInterval(update, 1000);
+  function resizeImageToDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const image = new Image();
+        image.onload = () => {
+          const maxDim = 1400;
+          let { width, height } = image;
+          if (width > maxDim || height > maxDim) {
+            const ratio = Math.min(maxDim / width, maxDim / height);
+            width = Math.round(width * ratio);
+            height = Math.round(height * ratio);
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext('2d').drawImage(image, 0, 0, width, height);
+          resolve(canvas.toDataURL('image/jpeg', 0.85));
+        };
+        image.onerror = reject;
+        image.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  uploadInput?.addEventListener('change', async (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+
+    for (const file of files) {
+      if (!file.type.startsWith('image/')) continue;
+      const dataUrl = await resizeImageToDataUrl(file);
+      const newPhoto = {
+        id: `up-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        src: dataUrl,
+        caption: 'A new memory with you',
+        order: photos.length,
+      };
+      photos.push(newPhoto);
+      await savePhotoItem(newPhoto);
+    }
+    renderScrapbook();
+    uploadInput.value = '';
+  });
+
+  prevBtn?.addEventListener('click', () => showLightbox(currentIndex - 1));
+  nextBtn?.addEventListener('click', () => showLightbox(currentIndex + 1));
+
+  loadAllPhotos();
 }
 
-/* 7. Romantic Fireworks Canvas */
+/* 5. Chapter 5: New Year Fireworks Canvas */
 function initFireworks(reducedMotion) {
-  const section = document.getElementById('new-year');
+  const section = document.getElementById('chapter-5');
   const canvas = document.getElementById('fireworks-canvas');
   const launchBtn = document.getElementById('launch-fireworks-btn');
-  if (!section || !canvas) return;
+  if (!section || !canvas) return null;
 
   const ctx = canvas.getContext('2d');
   let particles = [];
   let running = false;
-
-  const palette = ['#fde68a', '#fbbf24', '#fb7185', '#f43f5e', '#fff1f2', '#fcd34d'];
+  const palette = ['#fde68a', '#fbbf24', '#f9a8d4', '#f472b6', '#fff9f5'];
 
   function resize() {
-    canvas.width = section.clientWidth;
-    canvas.height = section.clientHeight;
+    canvas.width = section.clientWidth || window.innerWidth;
+    canvas.height = section.clientHeight || window.innerHeight;
   }
   resize();
   window.addEventListener('resize', resize);
 
   function createBurst(x, y) {
     if (reducedMotion) return;
-    const count = 40;
+    resize();
+    const count = 44;
     const color = palette[Math.floor(Math.random() * palette.length)];
     for (let i = 0; i < count; i++) {
       const angle = (Math.PI * 2 * i) / count + Math.random() * 0.2;
-      const speed = Math.random() * 4 + 1.5;
+      const speed = Math.random() * 4.2 + 1.4;
       particles.push({
         x,
         y,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
         alpha: 1,
-        decay: Math.random() * 0.018 + 0.014,
+        decay: Math.random() * 0.016 + 0.012,
         color,
-        size: Math.random() * 2.2 + 1.4,
+        size: Math.random() * 2.4 + 1.4,
       });
     }
     if (!running) {
@@ -260,11 +426,12 @@ function initFireworks(reducedMotion) {
   }
 
   function salvo() {
+    resize();
     const w = canvas.width;
     const h = canvas.height;
-    createBurst(w * 0.28, h * 0.3);
-    setTimeout(() => createBurst(w * 0.72, h * 0.28), 240);
-    setTimeout(() => createBurst(w * 0.5, h * 0.22), 480);
+    createBurst(w * 0.25, h * 0.3);
+    setTimeout(() => createBurst(w * 0.75, h * 0.28), 260);
+    setTimeout(() => createBurst(w * 0.5, h * 0.2), 520);
   }
 
   launchBtn?.addEventListener('click', (e) => {
@@ -278,117 +445,12 @@ function initFireworks(reducedMotion) {
     createBurst(e.clientX - rect.left, e.clientY - rect.top);
   });
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      if (entries[0].isIntersecting) {
-        salvo();
-        observer.disconnect();
-      }
-    },
-    { threshold: 0.35 }
-  );
-  observer.observe(section);
+  return { salvo };
 }
 
-/* 8. Little Love Notes (3D Flip) */
-function initFlipCards() {
-  document.querySelectorAll('.flip-card').forEach((card) => {
-    const toggle = () => {
-      const flipped = card.classList.toggle('is-flipped');
-      card.setAttribute('aria-pressed', String(flipped));
-    };
-    card.addEventListener('click', toggle);
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        toggle();
-      }
-    });
-  });
-}
-
-/* 9. Our Memories Photo Gallery & Lightbox */
-function initGallery() {
-  const grid = document.getElementById('gallery-grid');
-  const modalEl = document.getElementById('lightboxModal');
-  const imgEl = document.getElementById('lightbox-img');
-  const captionEl = document.getElementById('lightbox-caption');
-  const counterEl = document.getElementById('lightbox-counter');
-  const prevBtn = document.getElementById('lightbox-prev');
-  const nextBtn = document.getElementById('lightbox-next');
-
-  if (!grid || !modalEl) return;
-
-  const photos = [
-    { src: 'assets/images/0624f579-8a7b-47b4-8741-09d4936af46e.jpeg', caption: 'My favorite smile in the world' },
-    { src: 'assets/images/0a9e0b0e-820d-45c5-a58d-bd9ebb695171.jpeg', caption: 'Moments I never want to forget' },
-    { src: 'assets/images/605d65a3-ebae-4689-a6fd-058813cf65a3.jpeg', caption: 'Pure happiness with you' },
-    { src: 'assets/images/725c18f2-d4c7-44de-803a-46e4145c28e1.jpeg', caption: 'Every day feels warmer together' },
-    { src: 'assets/images/78027f99-66d6-4a11-b68b-0d708dd74b6e.jpeg', caption: 'You & me, always' },
-    { src: 'assets/images/89ca913f-ec3d-4b0c-a079-c71d84b326a7.jpeg', caption: 'Little adventures side by side' },
-    { src: 'assets/images/b5d7ced7-c8ba-42e6-9e5c-42fa35464de0.jpeg', caption: 'My favorite place to be' },
-    { src: 'assets/images/c0ffbcf1-5d4d-4a97-b765-b46922fc85cf.jpeg', caption: 'Cheers to us and our story' },
-    { src: 'assets/images/d6e7d876-47aa-4631-9828-5ca4a2939d92.jpeg', caption: 'Still falling for you every day' },
-    { src: 'assets/images/f16dcf76-8cb5-4db7-afd2-0c5df69bf475.jpeg', caption: 'Here’s to forever with you' },
-  ];
-
-  let currentIndex = 0;
-  const modal = new bootstrap.Modal(modalEl);
-
-  function showPhoto(index) {
-    currentIndex = (index + photos.length) % photos.length;
-    const item = photos[currentIndex];
-    imgEl.src = item.src;
-    imgEl.alt = item.caption;
-    captionEl.textContent = item.caption;
-    counterEl.textContent = `${currentIndex + 1} / ${photos.length}`;
-  }
-
-  photos.forEach((photo, idx) => {
-    const col = document.createElement('div');
-    col.className = 'col-6 col-md-4 col-lg-3';
-
-    const card = document.createElement('div');
-    card.className = 'gallery-card';
-    card.setAttribute('role', 'button');
-    card.setAttribute('tabindex', '0');
-    card.setAttribute('aria-label', `View photo: ${photo.caption}`);
-
-    const img = document.createElement('img');
-    img.src = photo.src;
-    img.alt = photo.caption;
-    img.loading = 'lazy';
-
-    const overlay = document.createElement('div');
-    overlay.className = 'gallery-overlay';
-    overlay.textContent = photo.caption;
-
-    card.appendChild(img);
-    card.appendChild(overlay);
-    col.appendChild(card);
-    grid.appendChild(col);
-
-    const open = () => {
-      showPhoto(idx);
-      modal.show();
-    };
-    card.addEventListener('click', open);
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        open();
-      }
-    });
-  });
-
-  prevBtn?.addEventListener('click', () => showPhoto(currentIndex - 1));
-  nextBtn?.addEventListener('click', () => showPhoto(currentIndex + 1));
-}
-
-/* 10. Soft Romantic Music Box (No Autoplay) */
+/* 6. Subtle Background Music Box (Manual Play/Pause) */
 function initMusicPlayer() {
   const toggleBtn = document.getElementById('music-toggle');
-  const heroBtn = document.getElementById('hero-music-btn');
   const icon = document.getElementById('music-icon');
   const label = document.getElementById('music-label');
   if (!toggleBtn) return;
@@ -398,9 +460,7 @@ function initMusicPlayer() {
   let timerId = null;
   let noteIndex = 0;
 
-  // Gentle, slow-tempo Silent Night & Auld Lang Syne romantic music-box melody
   const melody = [
-    // Silent Night
     [392.0, 0.65], [440.0, 0.25], [392.0, 0.45], [329.63, 1.1],
     [392.0, 0.65], [440.0, 0.25], [392.0, 0.45], [329.63, 1.1],
     [587.33, 0.75], [587.33, 0.35], [493.88, 1.05],
@@ -409,7 +469,7 @@ function initMusicPlayer() {
     [392.0, 0.6], [440.0, 0.25], [392.0, 0.4], [329.63, 1.15],
   ];
 
-  function playSoftNote(freq, duration) {
+  function playNote(freq, duration) {
     if (!audioCtx) return;
     const now = audioCtx.currentTime;
     const osc = audioCtx.createOscillator();
@@ -419,12 +479,11 @@ function initMusicPlayer() {
     osc.frequency.setValueAtTime(freq, now);
 
     gain.gain.setValueAtTime(0.001, now);
-    gain.gain.exponentialRampToValueAtTime(0.09, now + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.08, now + 0.04);
     gain.gain.exponentialRampToValueAtTime(0.0008, now + duration + 0.4);
 
     osc.connect(gain);
     gain.connect(audioCtx.destination);
-
     osc.start(now);
     osc.stop(now + duration + 0.45);
   }
@@ -432,31 +491,17 @@ function initMusicPlayer() {
   function scheduleNext() {
     if (!isPlaying) return;
     const [freq, dur] = melody[noteIndex % melody.length];
-    playSoftNote(freq, dur);
+    playNote(freq, dur);
     noteIndex++;
     timerId = setTimeout(scheduleNext, dur * 1000);
   }
 
-  function updateUI() {
-    toggleBtn.classList.toggle('is-playing', isPlaying);
-    toggleBtn.setAttribute('aria-pressed', String(isPlaying));
-    if (icon) icon.className = isPlaying ? 'bi bi-pause-circle-fill' : 'bi bi-music-note-beamed';
-    if (label) label.textContent = isPlaying ? 'Pause Song' : 'Play Our Song';
-    if (heroBtn) {
-      heroBtn.innerHTML = isPlaying
-        ? '<i class="bi bi-pause-circle me-2"></i>Pause Our Song'
-        : '<i class="bi bi-music-note-beamed me-2"></i>Play Our Song';
-    }
-  }
-
-  function toggleMusic() {
+  toggleBtn.addEventListener('click', () => {
     if (!audioCtx) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       audioCtx = new AudioCtx();
     }
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume();
-    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
 
     isPlaying = !isPlaying;
     if (isPlaying) {
@@ -464,53 +509,10 @@ function initMusicPlayer() {
     } else if (timerId) {
       clearTimeout(timerId);
     }
-    updateUI();
-  }
 
-  toggleBtn.addEventListener('click', toggleMusic);
-  heroBtn?.addEventListener('click', toggleMusic);
-}
-
-/* 11. Sweet Kiss Counter & Little Note Back */
-function initSweetInteractions() {
-  const loveBtn = document.getElementById('send-love-btn');
-  const loveCountEl = document.getElementById('love-count');
-  const replyForm = document.getElementById('reply-form');
-  const replyInput = document.getElementById('reply-input');
-  const replyDisplay = document.getElementById('saved-reply-display');
-
-  let count = Number(localStorage.getItem('romantic_kisses_v1') || '0');
-  if (loveCountEl) loveCountEl.textContent = String(count);
-
-  loveBtn?.addEventListener('click', () => {
-    count++;
-    if (loveCountEl) loveCountEl.textContent = String(count);
-    try {
-      localStorage.setItem('romantic_kisses_v1', String(count));
-    } catch {
-      // Ignore storage errors
-    }
-  });
-
-  const savedNote = localStorage.getItem('romantic_reply_v1');
-  if (savedNote && replyDisplay) {
-    replyDisplay.textContent = `"${savedNote}"`;
-    replyDisplay.classList.remove('d-none');
-  }
-
-  replyForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const val = replyInput.value.trim();
-    if (!val) return;
-    try {
-      localStorage.setItem('romantic_reply_v1', val);
-    } catch {
-      // Ignore storage errors
-    }
-    if (replyDisplay) {
-      replyDisplay.textContent = `"${val}"`;
-      replyDisplay.classList.remove('d-none');
-    }
-    replyInput.value = '';
+    toggleBtn.classList.toggle('is-playing', isPlaying);
+    toggleBtn.setAttribute('aria-pressed', String(isPlaying));
+    if (icon) icon.className = isPlaying ? 'bi bi-pause-circle-fill me-1' : 'bi bi-music-note-beamed me-1';
+    if (label) label.textContent = isPlaying ? 'Pause' : 'Music';
   });
 }
