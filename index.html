@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#090d1f" />
-  <meta name="description" content="Merry Christmas & Happy New Year! Open your digital holiday greeting filled with festive lights, wishes, fireworks, and memories." />
-  <meta property="og:title" content="Merry Christmas & Happy New Year!" />
-  <meta property="og:description" content="May your holidays be filled with love, happiness, and unforgettable memories." />
+  <meta name="theme-color" content="#0d0814" />
+  <meta name="description" content="A special Christmas & New Year love letter made just for you." />
+  <meta property="og:title" content="For You — Merry Christmas & Happy New Year, My Love" />
+  <meta property="og:description" content="Open this little letter filled with my love, our memories, and wishes for our year ahead." />
   <meta property="og:type" content="website" />
-  <title>Merry Christmas &amp; Happy New Year! | Holiday Greeting</title>
+  <title>For You, My Love | Merry Christmas &amp; Happy New Year</title>
 
-  <!-- Inline Festive Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23090d1f'/%3E%3Cpath d='M32 10l4.8 11.2L49 22.5l-9.1 8.1 2.6 11.9L32 36.4l-10.5 6.1 2.6-11.9-9.1-8.1 12.2-1.3z' fill='%23fbbf24'/%3E%3C/svg%3E" />
+  <!-- Inline Romantic Heart & Star Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23160a18'/%3E%3Cpath d='M32 50s-16-10.4-16-21.6C16 21.8 21.2 17 27 17c3.3 0 5 1.8 5 3.6 0-1.8 1.7-3.6 5-3.6 5.8 0 11 4.8 11 11.4C48 39.6 32 50 32 50z' fill='%23fb7185'/%3E%3C/svg%3E" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
@@ -26,22 +26,25 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Festive Intro / Loading Screen -->
-  <div id="intro-loader" class="intro-loader" role="status" aria-live="polite">
-    <div class="intro-content text-center">
-      <div class="gift-pulse mb-3" aria-hidden="true">
-        <i class="bi bi-gift-fill"></i>
+  <!-- Sealed Love Letter Intro Screen -->
+  <div id="intro-loader" class="intro-loader" role="dialog" aria-label="Open your holiday love letter">
+    <div class="envelope-intro text-center">
+      <div class="wax-seal-btn mb-3" id="unseal-btn" role="button" tabindex="0" aria-label="Tap to open your letter">
+        <i class="bi bi-envelope-heart-fill"></i>
       </div>
-      <p class="intro-script mb-1">A Special Holiday Gift</p>
-      <p class="intro-sub">Unwrapping your Christmas &amp; New Year surprise&hellip;</p>
+      <p class="intro-script mb-1">For You, My Love</p>
+      <p class="intro-sub mb-3">A little Christmas &amp; New Year letter from my heart</p>
+      <button type="button" id="open-envelope-btn" class="btn btn-romantic-gold px-4 py-2">
+        <i class="bi bi-heart-fill me-2"></i>Tap to Open Letter
+      </button>
     </div>
   </div>
 
-  <!-- Global Falling Snow Canvas & Floating Golden Stars -->
+  <!-- Soft Falling Snow & Warm Golden Bokeh Stars -->
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
   <div id="stars-layer" class="stars-layer" aria-hidden="true"></div>
 
-  <!-- Twinkling Christmas Lights String -->
+  <!-- Warm Fairy Lights String -->
   <header class="lights-garland" aria-hidden="true">
     <ul class="light-strand" id="light-strand"></ul>
   </header>
@@ -52,121 +55,107 @@
     class="music-fab"
     type="button"
     aria-pressed="false"
-    aria-label="Play holiday background music"
-    title="Play / Pause Holiday Music"
+    aria-label="Play romantic holiday music"
+    title="Play / Pause Our Holiday Song"
   >
     <span class="music-icon-wrap">
       <i class="bi bi-music-note-beamed" id="music-icon"></i>
     </span>
-    <span class="music-label" id="music-label">Play Music</span>
+    <span class="music-label" id="music-label">Play Our Song</span>
   </button>
 
-  <!-- Quick Mobile-Friendly Top Nav Pill -->
-  <nav class="floating-nav d-none d-md-flex" aria-label="Section navigation">
-    <a href="#landing" class="nav-pill-link">Home</a>
-    <a href="#christmas-greeting" class="nav-pill-link">Christmas</a>
-    <a href="#new-year" class="nav-pill-link">New Year</a>
-    <a href="#message-cards" class="nav-pill-link">Cards</a>
-    <a href="#photo-gallery" class="nav-pill-link">Memories</a>
+  <!-- Subtle Desktop Navigation -->
+  <nav class="floating-nav d-none d-md-flex" aria-label="Letter sections">
+    <a href="#landing" class="nav-pill-link">For You</a>
+    <a href="#love-letter" class="nav-pill-link">My Letter</a>
+    <a href="#love-notes" class="nav-pill-link">Little Notes</a>
+    <a href="#photo-gallery" class="nav-pill-link">Our Memories</a>
+    <a href="#new-year" class="nav-pill-link">Our 2027</a>
   </nav>
 
   <main>
-    <!-- 1. LANDING HERO SECTION -->
+    <!-- 1. ROMANTIC LANDING HERO -->
     <section id="landing" class="hero-section d-flex align-items-center">
       <div class="container py-5">
         <div class="row align-items-center gy-5">
           <div class="col-lg-7 text-center text-lg-start order-2 order-lg-1">
-            <span class="festive-badge mb-3">
-              <i class="bi bi-stars me-1"></i> Season&rsquo;s Greetings &amp; Best Wishes
+            <span class="romantic-badge mb-3">
+              <i class="bi bi-heart-fill me-2 text-rose"></i> Written Just For You
             </span>
             <h1 class="hero-title mb-3">
-              Merry Christmas <span class="amp-script">&amp;</span> Happy New Year!
+              Merry Christmas <span class="amp-script">&amp;</span> Happy New Year, My Love
             </h1>
             <p class="hero-subtitle mb-4">
-              May your holidays be filled with love, happiness, and unforgettable memories.
+              Every moment with you is my favorite gift—this season, and every year to come.
             </p>
 
-            <!-- Mini Hero New Year Countdown Pill -->
-            <div class="hero-countdown-pill mb-4 mx-auto mx-lg-0" aria-label="New Year countdown summary">
-              <i class="bi bi-clock-history text-warning me-2"></i>
-              <span id="hero-countdown-text">Counting down to the New Year&hellip;</span>
+            <div class="hero-countdown-pill mb-4 mx-auto mx-lg-0" aria-label="Countdown to our new year">
+              <i class="bi bi-stars text-warning me-2"></i>
+              <span id="hero-countdown-text">Counting down the moments to our 2027&hellip;</span>
             </div>
 
             <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
-              <a href="#christmas-greeting" id="open-surprise-btn" class="btn btn-festive-gold btn-lg px-4 py-3">
-                <i class="bi bi-gift me-2"></i>Open Your Holiday Surprise
+              <a href="#love-letter" class="btn btn-romantic-gold btn-lg px-4 py-3">
+                <i class="bi bi-envelope-paper-heart me-2"></i>Read My Letter to You
               </a>
-              <button type="button" id="hero-music-btn" class="btn btn-festive-outline btn-lg px-4 py-3">
-                <i class="bi bi-volume-up me-2"></i>Play Holiday Tune
+              <button type="button" id="hero-music-btn" class="btn btn-romantic-outline btn-lg px-4 py-3">
+                <i class="bi bi-music-note-beamed me-2"></i>Play Our Song
               </button>
             </div>
           </div>
 
-          <!-- Animated Christmas Tree Illustration -->
+          <!-- Romantic Glowing Christmas Tree -->
           <div class="col-lg-5 text-center order-1 order-lg-2">
             <div class="tree-stage mx-auto">
               <div class="tree-glow" aria-hidden="true"></div>
-              <svg class="christmas-tree-svg" viewBox="0 0 320 380" role="img" aria-label="Animated Christmas tree with twinkling lights and a golden star">
+              <svg class="christmas-tree-svg" viewBox="0 0 320 380" role="img" aria-label="Warm glowing Christmas tree">
                 <defs>
                   <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
                     <stop offset="0%" stop-color="#fef08a" stop-opacity="1" />
-                    <stop offset="60%" stop-color="#fbbf24" stop-opacity="0.7" />
+                    <stop offset="60%" stop-color="#fbbf24" stop-opacity="0.65" />
                     <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
                   </radialGradient>
                   <linearGradient id="treeGrad1" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#15803d" />
-                    <stop offset="100%" stop-color="#0f5132" />
-                  </linearGradient>
-                  <linearGradient id="treeGrad2" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stop-color="#166534" />
                     <stop offset="100%" stop-color="#0b3d24" />
                   </linearGradient>
+                  <linearGradient id="treeGrad2" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#14532d" />
+                    <stop offset="100%" stop-color="#082c1a" />
+                  </linearGradient>
                 </defs>
 
-                <!-- Snow Ground -->
-                <ellipse cx="160" cy="348" rx="118" ry="18" fill="rgba(248, 250, 252, 0.16)" />
+                <ellipse cx="160" cy="348" rx="115" ry="16" fill="rgba(253, 230, 138, 0.12)" />
+                <rect x="144" y="305" width="32" height="40" rx="6" fill="#5c3317" />
 
-                <!-- Trunk -->
-                <rect x="142" y="305" width="36" height="42" rx="6" fill="#6b3e26" />
+                <polygon points="160,155 48,312 272,312" fill="url(#treeGrad2)" />
+                <polygon points="160,105 70,242 250,242" fill="url(#treeGrad1)" />
+                <polygon points="160,54 96,170 224,170" fill="#15803d" />
 
-                <!-- Tree Tiers -->
-                <polygon points="160,155 46,312 274,312" fill="url(#treeGrad2)" />
-                <polygon points="160,105 68,242 252,242" fill="url(#treeGrad1)" />
-                <polygon points="160,54 95,170 225,170" fill="#16a34a" />
-
-                <!-- Gold Tinsel Garlands -->
-                <path d="M114 142 Q160 165 206 142" fill="none" stroke="#fde68a" stroke-width="3" stroke-linecap="round" opacity="0.85" />
-                <path d="M88 212 Q160 245 232 212" fill="none" stroke="#fde68a" stroke-width="3.5" stroke-linecap="round" opacity="0.85" />
-                <path d="M64 282 Q160 318 256 282" fill="none" stroke="#fde68a" stroke-width="4" stroke-linecap="round" opacity="0.85" />
+                <!-- Warm Champagne Gold Ribbon -->
+                <path d="M114 142 Q160 165 206 142" fill="none" stroke="#fde68a" stroke-width="2.8" stroke-linecap="round" opacity="0.85" />
+                <path d="M88 212 Q160 245 232 212" fill="none" stroke="#fde68a" stroke-width="3.2" stroke-linecap="round" opacity="0.85" />
+                <path d="M64 282 Q160 318 256 282" fill="none" stroke="#fde68a" stroke-width="3.6" stroke-linecap="round" opacity="0.85" />
 
                 <!-- Top Star -->
-                <circle cx="160" cy="44" r="30" fill="url(#starGlow)" class="star-halo" />
-                <polygon class="tree-star" points="160,18 167,35 186,37 171,49 175,67 160,58 145,67 149,49 134,37 153,35" fill="#fbbf24" />
+                <circle cx="160" cy="44" r="32" fill="url(#starGlow)" class="star-halo" />
+                <polygon class="tree-star" points="160,18 167,35 186,37 171,49 175,67 160,58 145,67 149,49 134,37 153,35" fill="#fde68a" />
 
-                <!-- Twinkling Ornaments -->
-                <circle class="ornament orb-1" cx="160" cy="112" r="7" fill="#ef4444" />
-                <circle class="ornament orb-2" cx="132" cy="146" r="6.5" fill="#fbbf24" />
-                <circle class="ornament orb-3" cx="188" cy="144" r="6.5" fill="#38bdf8" />
-                <circle class="ornament orb-4" cx="112" cy="202" r="7.5" fill="#ef4444" />
-                <circle class="ornament orb-5" cx="162" cy="196" r="7" fill="#f8fafc" />
-                <circle class="ornament orb-6" cx="208" cy="204" r="7.5" fill="#fbbf24" />
-                <circle class="ornament orb-1" cx="88" cy="268" r="8" fill="#fbbf24" />
-                <circle class="ornament orb-2" cx="136" cy="278" r="8" fill="#38bdf8" />
-                <circle class="ornament orb-3" cx="184" cy="275" r="8" fill="#ef4444" />
-                <circle class="ornament orb-4" cx="232" cy="268" r="8" fill="#f8fafc" />
-                <circle class="ornament orb-5" cx="160" cy="242" r="7" fill="#ef4444" />
+                <!-- Warm Rose, Gold & Pearl Ornaments -->
+                <circle class="ornament orb-1" cx="160" cy="112" r="7" fill="#fb7185" />
+                <circle class="ornament orb-2" cx="132" cy="146" r="6.5" fill="#fde68a" />
+                <circle class="ornament orb-3" cx="188" cy="144" r="6.5" fill="#fff1f2" />
+                <circle class="ornament orb-4" cx="112" cy="202" r="7.5" fill="#fb7185" />
+                <circle class="ornament orb-5" cx="162" cy="196" r="7" fill="#fde68a" />
+                <circle class="ornament orb-6" cx="208" cy="204" r="7.5" fill="#fff1f2" />
+                <circle class="ornament orb-1" cx="88" cy="268" r="8" fill="#fde68a" />
+                <circle class="ornament orb-2" cx="136" cy="278" r="8" fill="#fb7185" />
+                <circle class="ornament orb-3" cx="184" cy="275" r="8" fill="#fff1f2" />
+                <circle class="ornament orb-4" cx="232" cy="268" r="8" fill="#fb7185" />
+                <circle class="ornament orb-5" cx="160" cy="242" r="7" fill="#fde68a" />
 
-                <!-- Gift Boxes under Tree -->
-                <g transform="translate(88, 314)">
-                  <rect width="34" height="28" rx="4" fill="#dc2626" />
-                  <rect x="14" width="6" height="28" fill="#fbbf24" />
-                  <rect y="11" width="34" height="6" fill="#fbbf24" />
-                </g>
-                <g transform="translate(198, 318)">
-                  <rect width="30" height="24" rx="4" fill="#1d4ed8" />
-                  <rect x="12" width="6" height="24" fill="#e2e8f0" />
-                  <rect y="9" width="30" height="6" fill="#e2e8f0" />
-                </g>
+                <!-- Little Heart Ornament -->
+                <path d="M160 164 c-3-4-9-4-11 0 -2 4 2 8 11 14 9-6 13-10 11-14 -2-4-8-4-11 0z" fill="#f43f5e" />
               </svg>
             </div>
           </div>
@@ -174,91 +163,37 @@
       </div>
     </section>
 
-    <!-- 2. CHRISTMAS GREETING & PERSONALIZED WISHES -->
-    <section id="christmas-greeting" class="section-pad christmas-section">
+    <!-- 2. THE HEARTFELT LOVE LETTER -->
+    <section id="love-letter" class="section-pad">
       <div class="container">
-        <div class="row justify-content-center mb-5">
-          <div class="col-lg-9 text-center reveal-on-scroll">
-            <span class="section-kicker text-christmas-gold">
-              <i class="bi bi-snow2 me-1"></i> Warmest Christmas Wishes
-            </span>
-            <h2 class="section-title mb-3">A Heartfelt Christmas Message</h2>
-            <div class="glass-card p-4 p-md-5 christmas-letter">
-              <p class="letter-script mb-3">Dear Family &amp; Friends,</p>
-              <p class="lead mb-3">
-                As snow falls softly and twinkling lights brighten the winter night, may your home be wrapped in warmth, laughter, and the comfort of those you hold dear.
-              </p>
-              <p class="mb-0 text-light-muted">
-                May the magic of Christmas bring peace to your heart, joy to your days, and hope that shines brightly into the coming year.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Personalized Holiday Wishes Interactive Area -->
-        <div class="row g-4 align-items-stretch reveal-on-scroll">
-          <div class="col-lg-6">
-            <div class="glass-card p-4 h-100">
-              <h3 class="h4 mb-2 text-warning">
-                <i class="bi bi-magic me-2"></i>Create Your Personalized Holiday Wish
-              </h3>
-              <p class="small text-light-muted mb-3">
-                Add your name and choose or write a wish to see it light up below—no sign-in needed!
-              </p>
-              <form id="wish-form" class="needs-validation" novalidate>
-                <div class="mb-3">
-                  <label for="wish-name" class="form-label small fw-semibold">Your Name</label>
-                  <input
-                    type="text"
-                    class="form-control form-control-festive"
-                    id="wish-name"
-                    maxlength="40"
-                    placeholder="e.g., Maria, Alex, or The Santos Family"
-                    required
-                  />
-                </div>
-                <div class="mb-3">
-                  <label for="wish-text" class="form-label small fw-semibold">Your Holiday Wish</label>
-                  <textarea
-                    class="form-control form-control-festive"
-                    id="wish-text"
-                    rows="3"
-                    maxlength="220"
-                    placeholder="Wishing everyone health, laughter, and bright days ahead!"
-                    required
-                  ></textarea>
-                </div>
-                <div class="mb-3">
-                  <span class="d-block small text-light-muted mb-2">Quick inspiration:</span>
-                  <div class="d-flex flex-wrap gap-2">
-                    <button type="button" class="btn btn-sm btn-wish-chip" data-wish="May your Christmas sparkle with moments of love, laughter, and goodwill!">
-                      Sparkle &amp; Love
-                    </button>
-                    <button type="button" class="btn btn-sm btn-wish-chip" data-wish="Wishing you peace, good health, and endless blessings in the New Year!">
-                      Peace &amp; Health
-                    </button>
-                    <button type="button" class="btn btn-sm btn-wish-chip" data-wish="Here's to cozy nights, warm cocoa, and dreams coming true in 2027!">
-                      Cozy &amp; Bright
-                    </button>
-                  </div>
-                </div>
-                <button type="submit" class="btn btn-festive-red w-100 py-2">
-                  <i class="bi bi-send-fill me-2"></i>Add My Holiday Wish
-                </button>
-              </form>
-            </div>
-          </div>
-
-          <div class="col-lg-6">
-            <div class="glass-card p-4 h-100 d-flex flex-column">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <h3 class="h4 mb-0 text-warning">
-                  <i class="bi bi-chat-heart-fill me-2"></i>Holiday Wish Wall
-                </h3>
-                <span class="badge rounded-pill text-bg-warning text-dark" id="wish-count">3 Wishes</span>
+        <div class="row justify-content-center reveal-on-scroll">
+          <div class="col-lg-8">
+            <div class="letter-paper p-4 p-md-5">
+              <div class="letter-header d-flex justify-content-between align-items-center mb-4">
+                <span class="letter-date">December 2026</span>
+                <span class="letter-wax-mini" aria-hidden="true"><i class="bi bi-heart-fill"></i></span>
               </div>
-              <div id="wish-wall" class="wish-wall flex-grow-1" aria-live="polite">
-                <!-- Populated by JS -->
+
+              <h2 class="letter-salutation mb-4">My Dearest Love,</h2>
+
+              <div class="letter-body">
+                <p>
+                  As the Christmas lights begin to glow and another year gently comes to a close, I wanted to pause and write something just for you. Sometimes everyday life moves so fast that I don&rsquo;t say enough how deeply grateful I am to have you by my side.
+                </p>
+                <p>
+                  You have made this year brighter in ways words can barely hold. In your smile, I find my peace; in your laugh, I find my favorite sound; and in your arms, I have found my home. Even the simplest days feel special simply because I get to share them with you.
+                </p>
+                <p>
+                  Thank you for your patience, your warmth, your kindness, and for loving me the way you do. Every memory we made this year is something I will always treasure.
+                </p>
+                <p class="mb-4">
+                  As we step into a brand new year together, my only wish is more time with you—more late-night talks, more adventures, more quiet mornings, and a lifetime of reasons to smile together.
+                </p>
+              </div>
+
+              <div class="letter-signoff mt-4 pt-3">
+                <p class="mb-1 text-light-muted">Always &amp; forever yours,</p>
+                <p class="signature-script mb-0">With all my love</p>
               </div>
             </div>
           </div>
@@ -266,27 +201,134 @@
       </div>
     </section>
 
-    <!-- 3. NEW YEAR CELEBRATION & FIREWORKS -->
+    <!-- 3. LITTLE LOVE NOTES (TAP TO REVEAL) -->
+    <section id="love-notes" class="section-pad">
+      <div class="container">
+        <div class="text-center mb-5 reveal-on-scroll">
+          <span class="section-kicker text-gold-soft">
+            <i class="bi bi-envelope-heart me-1"></i> Just Between Us
+          </span>
+          <h2 class="section-title mb-2">Four Little Notes For You</h2>
+          <p class="text-light-muted mb-0">
+            Tap any card to open a little piece of my heart.
+          </p>
+        </div>
+
+        <div class="row g-4 reveal-on-scroll">
+          <div class="col-sm-6 col-lg-3">
+            <div class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Why I Love You - Tap to read">
+              <div class="flip-card-inner">
+                <div class="flip-card-front card-theme-rose">
+                  <i class="bi bi-heart-fill card-front-icon"></i>
+                  <h3 class="h5 mt-3 mb-1">Why I Love You</h3>
+                  <span class="tap-hint"><i class="bi bi-hand-index-thumb me-1"></i>Tap to open</span>
+                </div>
+                <div class="flip-card-back">
+                  <span class="badge-romantic mb-2">From My Heart</span>
+                  <p class="mb-0">
+                    I love the way your eyes light up when you&rsquo;re happy, how gentle your heart is, and how you make me feel safe just by being near.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <div class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Our Memories - Tap to read">
+              <div class="flip-card-inner">
+                <div class="flip-card-front card-theme-emerald">
+                  <i class="bi bi-stars card-front-icon"></i>
+                  <h3 class="h5 mt-3 mb-1">Our Best Moments</h3>
+                  <span class="tap-hint"><i class="bi bi-hand-index-thumb me-1"></i>Tap to open</span>
+                </div>
+                <div class="flip-card-back">
+                  <span class="badge-romantic mb-2">My Favorite</span>
+                  <p class="mb-0">
+                    Every laugh we shared, every little trip, and even the quiet moments doing nothing together—those are my favorite memories of 2026.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <div class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="What You Mean To Me - Tap to read">
+              <div class="flip-card-inner">
+                <div class="flip-card-front card-theme-gold">
+                  <i class="bi bi-gem card-front-icon"></i>
+                  <h3 class="h5 mt-3 mb-1">What You Mean</h3>
+                  <span class="tap-hint"><i class="bi bi-hand-index-thumb me-1"></i>Tap to open</span>
+                </div>
+                <div class="flip-card-back">
+                  <span class="badge-romantic mb-2">My Everything</span>
+                  <p class="mb-0">
+                    You are my favorite person to talk to, my comfort on hard days, and the brightest part of my every single day.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <div class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="My Promise for 2027 - Tap to read">
+              <div class="flip-card-inner">
+                <div class="flip-card-front card-theme-midnight">
+                  <i class="bi bi-infinity card-front-icon"></i>
+                  <h3 class="h5 mt-3 mb-1">My 2027 Promise</h3>
+                  <span class="tap-hint"><i class="bi bi-hand-index-thumb me-1"></i>Tap to open</span>
+                </div>
+                <div class="flip-card-back">
+                  <span class="badge-romantic mb-2">To Us</span>
+                  <p class="mb-0">
+                    I promise to keep choosing you, supporting your dreams, holding your hand through every season, and loving you even more in 2027.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. OUR MEMORIES PHOTO GALLERY -->
+    <section id="photo-gallery" class="section-pad">
+      <div class="container">
+        <div class="text-center mb-5 reveal-on-scroll">
+          <span class="section-kicker text-gold-soft">
+            <i class="bi bi-camera-fill me-1"></i> Captured With Love
+          </span>
+          <h2 class="section-title mb-2">Our Favorite Memories</h2>
+          <p class="text-light-muted mb-0">
+            Every picture holds a moment I&rsquo;ll cherish forever. Tap any photo to view it closer.
+          </p>
+        </div>
+
+        <div class="row g-3 g-md-4 reveal-on-scroll" id="gallery-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. OUR NEW YEAR TOGETHER & FIREWORKS -->
     <section id="new-year" class="section-pad newyear-section position-relative overflow-hidden">
       <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
       <div class="container position-relative z-2">
         <div class="row justify-content-center text-center mb-4 reveal-on-scroll">
           <div class="col-lg-8">
-            <span class="section-kicker text-silver">
-              <i class="bi bi-sparkles me-1"></i> Midnight Celebration
+            <span class="section-kicker text-gold-soft">
+              <i class="bi bi-sparkles me-1"></i> Into 2027 Hand-in-Hand
             </span>
             <h2 class="section-title mb-2">Cheers to New Beginnings!</h2>
             <p class="lead text-light-muted">
-              Every ending is a doorway to a brighter chapter. May the New Year bring fresh adventures, courage, and dreams fulfilled.
+              No matter what the New Year brings, as long as I&rsquo;m walking into it with you, I already have everything I could ever wish for.
             </p>
           </div>
         </div>
 
-        <!-- Live New Year Countdown Grid -->
-        <div class="row justify-content-center mb-4 reveal-on-scroll">
+        <div class="row justify-content-center reveal-on-scroll">
           <div class="col-lg-9">
             <div class="countdown-card p-4 p-md-5 text-center">
-              <p class="countdown-heading mb-4" id="countdown-title">Countdown to New Year <span id="target-year">2027</span></p>
+              <p class="countdown-heading mb-4" id="countdown-title">Countdown to Our New Year <span id="target-year">2027</span></p>
               <div class="row g-3 justify-content-center" id="countdown-grid">
                 <div class="col-6 col-sm-3">
                   <div class="time-box">
@@ -315,10 +357,10 @@
               </div>
 
               <div class="mt-4 d-flex flex-column flex-sm-row gap-3 justify-content-center align-items-center">
-                <button type="button" id="launch-fireworks-btn" class="btn btn-festive-gold px-4 py-2">
-                  <i class="bi bi-stars me-2"></i>Launch Fireworks
+                <button type="button" id="launch-fireworks-btn" class="btn btn-romantic-gold px-4 py-2">
+                  <i class="bi bi-stars me-2"></i>Celebrate With Fireworks
                 </button>
-                <span class="small text-light-muted">Tip: Tap anywhere in this section to burst fireworks!</span>
+                <span class="small text-light-muted">Tap anywhere here to burst fireworks for us!</span>
               </div>
             </div>
           </div>
@@ -326,150 +368,56 @@
       </div>
     </section>
 
-    <!-- 4. INTERACTIVE DIGITAL MESSAGE CARDS -->
-    <section id="message-cards" class="section-pad cards-section">
+    <!-- 6. SWEET NOTE BACK & FINAL MESSAGE -->
+    <section id="final-message" class="section-pad text-center">
       <div class="container">
-        <div class="text-center mb-5 reveal-on-scroll">
-          <span class="section-kicker text-christmas-gold">
-            <i class="bi bi-envelope-heart me-1"></i> Tap to Unwrap
-          </span>
-          <h2 class="section-title mb-2">Digital Holiday Message Cards</h2>
-          <p class="text-light-muted mb-0">
-            Click or tap any card below to reveal a hidden Christmas or New Year blessing.
-          </p>
-        </div>
-
-        <div class="row g-4 reveal-on-scroll">
-          <!-- Card 1 -->
-          <div class="col-sm-6 col-lg-3">
-            <div class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Christmas Joy Card - Tap to reveal message">
-              <div class="flip-card-inner">
-                <div class="flip-card-front card-theme-red">
-                  <i class="bi bi-tree-fill card-front-icon"></i>
-                  <h3 class="h5 mt-3 mb-1">Christmas Joy</h3>
-                  <span class="tap-hint"><i class="bi bi-hand-index-thumb me-1"></i>Tap to open</span>
-                </div>
-                <div class="flip-card-back">
-                  <span class="badge text-bg-danger mb-2">Christmas Blessing</span>
-                  <p class="mb-0">
-                    May your heart feel light, your home feel warm, and every moment glow with the simple joy of being together.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 2 -->
-          <div class="col-sm-6 col-lg-3">
-            <div class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Winter Peace Card - Tap to reveal message">
-              <div class="flip-card-inner">
-                <div class="flip-card-front card-theme-green">
-                  <i class="bi bi-snow2 card-front-icon"></i>
-                  <h3 class="h5 mt-3 mb-1">Winter Peace</h3>
-                  <span class="tap-hint"><i class="bi bi-hand-index-thumb me-1"></i>Tap to open</span>
-                </div>
-                <div class="flip-card-back">
-                  <span class="badge text-bg-success mb-2">Peace &amp; Calm</span>
-                  <p class="mb-0">
-                    Let go of this year&rsquo;s worries and embrace quiet, restful moments filled with gratitude and serenity.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 3 -->
-          <div class="col-sm-6 col-lg-3">
-            <div class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Golden Dreams Card - Tap to reveal message">
-              <div class="flip-card-inner">
-                <div class="flip-card-front card-theme-gold">
-                  <i class="bi bi-star-fill card-front-icon"></i>
-                  <h3 class="h5 mt-3 mb-1">Golden Dreams</h3>
-                  <span class="tap-hint"><i class="bi bi-hand-index-thumb me-1"></i>Tap to open</span>
-                </div>
-                <div class="flip-card-back">
-                  <span class="badge text-bg-warning text-dark mb-2">New Year Hope</span>
-                  <p class="mb-0">
-                    May every goal you set in the New Year shine like gold and bring you closer to what makes you happiest.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 4 -->
-          <div class="col-sm-6 col-lg-3">
-            <div class="flip-card" tabindex="0" role="button" aria-pressed="false" aria-label="Midnight Toast Card - Tap to reveal message">
-              <div class="flip-card-inner">
-                <div class="flip-card-front card-theme-midnight">
-                  <i class="bi bi-champagne-glass card-front-icon bi-cup-straw"></i>
-                  <h3 class="h5 mt-3 mb-1">Midnight Toast</h3>
-                  <span class="tap-hint"><i class="bi bi-hand-index-thumb me-1"></i>Tap to open</span>
-                </div>
-                <div class="flip-card-back">
-                  <span class="badge text-bg-info text-dark mb-2">2027 Cheers</span>
-                  <p class="mb-0">
-                    Raising a glass to new friendships, unforgettable adventures, good health, and laughter all year long!
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. FESTIVE PHOTO GALLERY -->
-    <section id="photo-gallery" class="section-pad gallery-section">
-      <div class="container">
-        <div class="text-center mb-5 reveal-on-scroll">
-          <span class="section-kicker text-silver">
-            <i class="bi bi-images me-1"></i> Cherished Moments
-          </span>
-          <h2 class="section-title mb-2">Festive Photo Gallery</h2>
-          <p class="text-light-muted mb-0">
-            Tap any photo to view it full-screen and relive our favorite memories.
-          </p>
-        </div>
-
-        <div class="row g-3 g-md-4 reveal-on-scroll" id="gallery-grid">
-          <!-- Gallery items injected cleanly or rendered here -->
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. FINAL MESSAGE & FOOTER -->
-    <section id="final-message" class="section-pad final-section text-center">
-      <div class="container">
-        <div class="row justify-content-center reveal-on-scroll">
+        <div class="row justify-content-center g-4 reveal-on-scroll">
+          <!-- Optional sweet reply box for her -->
           <div class="col-lg-8">
-            <div class="glass-card p-4 p-md-5 final-card">
-              <div class="mb-3 text-warning fs-2" aria-hidden="true">
-                <i class="bi bi-heart-fill me-2"></i>
-                <i class="bi bi-stars"></i>
+            <div class="glass-card p-4 p-md-5 mb-4">
+              <div class="mb-3 text-rose fs-2" aria-hidden="true">
+                <i class="bi bi-heart-fill"></i>
               </div>
-              <blockquote class="final-quote mb-4">
+              <blockquote class="final-quote mb-3">
                 &ldquo;Thank you for being part of this year&rsquo;s memories. Here&rsquo;s to another wonderful year ahead!&rdquo;
               </blockquote>
               <p class="text-light-muted mb-4">
-                Share this digital greeting with someone special or revisit it anytime.
+                I love you more than words on any screen could ever say.
               </p>
-              <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
-                <button type="button" id="share-btn" class="btn btn-festive-gold px-4 py-2">
-                  <i class="bi bi-share-fill me-2"></i>Share This Greeting
+
+              <!-- Interactive Sweet Kiss / Love Counter -->
+              <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center align-items-center mb-4">
+                <button type="button" id="send-love-btn" class="btn btn-romantic-rose px-4 py-2">
+                  <i class="bi bi-heart-fill me-2"></i>Send a Holiday Kiss (<span id="love-count">0</span>)
                 </button>
-                <a href="#landing" class="btn btn-festive-outline px-4 py-2">
-                  <i class="bi bi-arrow-up me-2"></i>Back to Top
+                <a href="#landing" class="btn btn-romantic-outline px-4 py-2">
+                  <i class="bi bi-arrow-up me-2"></i>Read Again
                 </a>
               </div>
-              <div id="share-feedback" class="small text-warning mt-3 d-none" role="status">
-                Link copied! Ready to paste or share.
-              </div>
+
+              <!-- Little Note Back -->
+              <form id="reply-form" class="reply-box text-start mx-auto">
+                <label for="reply-input" class="form-label small text-gold-soft fw-semibold">
+                  <i class="bi bi-chat-heart me-1"></i>Write a sweet note back (saved here for us):
+                </label>
+                <div class="input-group">
+                  <input
+                    type="text"
+                    id="reply-input"
+                    class="form-control form-control-romantic"
+                    maxlength="180"
+                    placeholder="Write something sweet..."
+                  />
+                  <button type="submit" class="btn btn-romantic-gold px-3">Save</button>
+                </div>
+                <div id="saved-reply-display" class="saved-reply mt-3 d-none"></div>
+              </form>
             </div>
           </div>
         </div>
-        <footer class="mt-5 pt-3 text-light-muted small">
-          <p class="mb-0">Crafted with warmth for Christmas &amp; New Year &bull; QR Greeting Experience</p>
+
+        <footer class="mt-3 text-light-muted small">
+          <p class="mb-0">Made with all my heart &bull; Merry Christmas &amp; Happy New Year 2027</p>
         </footer>
       </div>
     </section>
@@ -480,19 +428,19 @@
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content lightbox-content">
         <div class="modal-header border-0 pb-0">
-          <h5 class="modal-title text-warning" id="lightboxTitle">Holiday Memory</h5>
+          <h5 class="modal-title text-gold-soft" id="lightboxTitle">Our Memory</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body text-center p-3">
-          <img id="lightbox-img" src="" alt="Holiday memory" class="img-fluid rounded-3 lightbox-img" />
-          <p id="lightbox-caption" class="mt-3 mb-0 text-light-muted"></p>
+          <img id="lightbox-img" src="" alt="Our memory" class="img-fluid rounded-3 lightbox-img" />
+          <p id="lightbox-caption" class="mt-3 mb-0 text-light-muted fst-italic"></p>
         </div>
         <div class="modal-footer border-0 justify-content-between pt-0">
-          <button type="button" id="lightbox-prev" class="btn btn-festive-outline btn-sm px-3">
+          <button type="button" id="lightbox-prev" class="btn btn-romantic-outline btn-sm px-3">
             <i class="bi bi-chevron-left me-1"></i>Previous
           </button>
           <span id="lightbox-counter" class="small text-light-muted">1 / 10</span>
-          <button type="button" id="lightbox-next" class="btn btn-festive-outline btn-sm px-3">
+          <button type="button" id="lightbox-next" class="btn btn-romantic-outline btn-sm px-3">
             Next<i class="bi bi-chevron-right ms-1"></i>
           </button>
         </div>
