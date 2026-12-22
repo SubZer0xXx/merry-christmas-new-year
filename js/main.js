@@ -448,7 +448,7 @@ function initFireworks(reducedMotion) {
   return { salvo };
 }
 
-/* 6. Subtle Background Music Box (Manual Play/Pause) */
+/* 6. "Mistletoe" (Justin Bieber) Acoustic/Music-Box Instrumental (Manual Play/Pause) */
 function initMusicPlayer() {
   const toggleBtn = document.getElementById('music-toggle');
   const icon = document.getElementById('music-icon');
@@ -460,38 +460,72 @@ function initMusicPlayer() {
   let timerId = null;
   let noteIndex = 0;
 
+  // "Mistletoe" (Key of A major): [melodyHz, durationSec, bassChordHz (optional)]
   const melody = [
-    [392.0, 0.65], [440.0, 0.25], [392.0, 0.45], [329.63, 1.1],
-    [392.0, 0.65], [440.0, 0.25], [392.0, 0.45], [329.63, 1.1],
-    [587.33, 0.75], [587.33, 0.35], [493.88, 1.05],
-    [523.25, 0.75], [523.25, 0.35], [392.0, 1.05],
-    [440.0, 0.7], [440.0, 0.35], [523.25, 0.55], [493.88, 0.25], [440.0, 0.4],
-    [392.0, 0.6], [440.0, 0.25], [392.0, 0.4], [329.63, 1.15],
+    // "It's the most beautiful time of the year" (A major)
+    [554.37, 0.28, 220.0], [554.37, 0.28, 0], [493.88, 0.28, 0], [440.0, 0.42, 0],
+    [369.99, 0.28, 0], [440.0, 0.28, 0], [493.88, 0.28, 0], [440.0, 0.65, 0],
+    // "Lights fill the streets spreading so much cheer" (F#m)
+    [554.37, 0.28, 185.0], [554.37, 0.28, 0], [493.88, 0.28, 0], [440.0, 0.42, 0],
+    [369.99, 0.28, 0], [440.0, 0.28, 0], [493.88, 0.28, 0], [440.0, 0.65, 0],
+    // "I should be playing in the winter snow" (D major)
+    [554.37, 0.28, 146.83], [554.37, 0.28, 0], [493.88, 0.28, 0], [440.0, 0.32, 0],
+    [369.99, 0.28, 0], [329.63, 0.28, 0], [369.99, 0.28, 0], [440.0, 0.55, 0],
+    // "But I'mma be under the mistletoe" (E major)
+    [329.63, 0.24, 164.81], [369.99, 0.24, 0], [440.0, 0.28, 0], [493.88, 0.28, 0],
+    [554.37, 0.32, 0], [493.88, 0.24, 0], [440.0, 0.28, 0], [369.99, 0.24, 0], [440.0, 0.7, 0],
+    // "With you, shawty with you" (A -> F#m)
+    [554.37, 0.35, 220.0], [493.88, 0.28, 0], [440.0, 0.55, 0],
+    [554.37, 0.28, 185.0], [493.88, 0.28, 0], [440.0, 0.65, 0],
+    // "With you, shawty with you" (D -> E)
+    [554.37, 0.35, 146.83], [493.88, 0.28, 0], [440.0, 0.55, 0],
+    [554.37, 0.28, 164.81], [493.88, 0.28, 0], [440.0, 0.65, 0],
+    // "With you, under the mistletoe" (A)
+    [554.37, 0.35, 220.0], [493.88, 0.28, 0], [440.0, 0.45, 0],
+    [369.99, 0.25, 0], [440.0, 0.25, 0], [493.88, 0.28, 0], [440.0, 0.95, 0],
   ];
 
-  function playNote(freq, duration) {
+  function playNote(freq, duration, bassFreq) {
     if (!audioCtx) return;
     const now = audioCtx.currentTime;
+
+    // Warm acoustic-chime melody
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
-
-    osc.type = 'sine';
+    osc.type = 'triangle';
     osc.frequency.setValueAtTime(freq, now);
 
     gain.gain.setValueAtTime(0.001, now);
-    gain.gain.exponentialRampToValueAtTime(0.08, now + 0.04);
-    gain.gain.exponentialRampToValueAtTime(0.0008, now + duration + 0.4);
+    gain.gain.exponentialRampToValueAtTime(0.085, now + 0.025);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + duration + 0.25);
 
     osc.connect(gain);
     gain.connect(audioCtx.destination);
     osc.start(now);
-    osc.stop(now + duration + 0.45);
+    osc.stop(now + duration + 0.28);
+
+    // Soft warm bass pluck on chord changes
+    if (bassFreq > 0) {
+      const bassOsc = audioCtx.createOscillator();
+      const bassGain = audioCtx.createGain();
+      bassOsc.type = 'sine';
+      bassOsc.frequency.setValueAtTime(bassFreq, now);
+
+      bassGain.gain.setValueAtTime(0.001, now);
+      bassGain.gain.exponentialRampToValueAtTime(0.06, now + 0.03);
+      bassGain.gain.exponentialRampToValueAtTime(0.0008, now + 1.1);
+
+      bassOsc.connect(bassGain);
+      bassGain.connect(audioCtx.destination);
+      bassOsc.start(now);
+      bassOsc.stop(now + 1.15);
+    }
   }
 
   function scheduleNext() {
     if (!isPlaying) return;
-    const [freq, dur] = melody[noteIndex % melody.length];
-    playNote(freq, dur);
+    const [freq, dur, bass] = melody[noteIndex % melody.length];
+    playNote(freq, dur, bass);
     noteIndex++;
     timerId = setTimeout(scheduleNext, dur * 1000);
   }
@@ -513,6 +547,6 @@ function initMusicPlayer() {
     toggleBtn.classList.toggle('is-playing', isPlaying);
     toggleBtn.setAttribute('aria-pressed', String(isPlaying));
     if (icon) icon.className = isPlaying ? 'bi bi-pause-circle-fill me-1' : 'bi bi-music-note-beamed me-1';
-    if (label) label.textContent = isPlaying ? 'Pause' : 'Music';
+    if (label) label.textContent = isPlaying ? 'Pause' : 'Mistletoe';
   });
 }
