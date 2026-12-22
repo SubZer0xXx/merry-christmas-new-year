@@ -1,12 +1,12 @@
 /* =========================================================
-   Christmas & New Year QR Celebration - Interactive Logic
+   Romantic Christmas & New Year Love Letter - JS Logic
    ========================================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  initIntroLoader();
-  initChristmasLights();
+  initEnvelopeIntro();
+  initFairyLights();
   initFloatingStars();
   if (!prefersReducedMotion) {
     initSnowfall();
@@ -15,31 +15,36 @@ document.addEventListener('DOMContentLoaded', () => {
   initCountdown();
   initFireworks(prefersReducedMotion);
   initFlipCards();
-  initWishWall();
   initGallery();
   initMusicPlayer();
-  initShareButton();
+  initSweetInteractions();
 });
 
-/* 1. Festive Intro / Loading Screen */
-function initIntroLoader() {
+/* 1. Sealed Love Letter Intro */
+function initEnvelopeIntro() {
   const loader = document.getElementById('intro-loader');
+  const openBtn = document.getElementById('open-envelope-btn');
+  const sealBtn = document.getElementById('unseal-btn');
   if (!loader) return;
 
-  const hideLoader = () => {
-    loader.classList.add('is-hidden');
-  };
+  const openLetter = () => loader.classList.add('is-hidden');
 
-  setTimeout(hideLoader, 750);
-  loader.addEventListener('click', hideLoader);
+  openBtn?.addEventListener('click', openLetter);
+  sealBtn?.addEventListener('click', openLetter);
+  sealBtn?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openLetter();
+    }
+  });
 }
 
-/* 2. Twinkling Christmas Lights String */
-function initChristmasLights() {
+/* 2. Warm Fairy Lights */
+function initFairyLights() {
   const strand = document.getElementById('light-strand');
   if (!strand) return;
 
-  const colors = ['red', 'gold', 'green', 'blue'];
+  const colors = ['warm', 'rose', 'pearl'];
   const count = window.innerWidth < 576 ? 14 : 26;
   const fragment = document.createDocumentFragment();
 
@@ -65,7 +70,7 @@ function initFloatingStars() {
     star.textContent = '✦';
     star.style.left = `${Math.random() * 96 + 2}%`;
     star.style.top = `${Math.random() * 92 + 4}%`;
-    star.style.fontSize = `${Math.random() * 12 + 10}px`;
+    star.style.fontSize = `${Math.random() * 11 + 9}px`;
     star.style.setProperty('--dur', `${(Math.random() * 4 + 5).toFixed(1)}s`);
     star.style.animationDelay = `${(Math.random() * 4).toFixed(1)}s`;
     fragment.appendChild(star);
@@ -73,7 +78,7 @@ function initFloatingStars() {
   layer.appendChild(fragment);
 }
 
-/* 4. Lightweight Falling Snow Canvas */
+/* 4. Gentle Falling Snow */
 function initSnowfall() {
   const canvas = document.getElementById('snow-canvas');
   if (!canvas) return;
@@ -82,14 +87,14 @@ function initSnowfall() {
   let width = (canvas.width = window.innerWidth);
   let height = (canvas.height = window.innerHeight);
 
-  const flakeCount = width < 576 ? 45 : 85;
+  const flakeCount = width < 576 ? 40 : 75;
   const flakes = Array.from({ length: flakeCount }, () => ({
     x: Math.random() * width,
     y: Math.random() * height,
-    r: Math.random() * 2.6 + 1,
-    speedY: Math.random() * 1.1 + 0.45,
-    speedX: Math.random() * 0.6 - 0.3,
-    opacity: Math.random() * 0.55 + 0.3,
+    r: Math.random() * 2.3 + 0.9,
+    speedY: Math.random() * 0.9 + 0.35,
+    speedX: Math.random() * 0.5 - 0.25,
+    opacity: Math.random() * 0.5 + 0.25,
   }));
 
   window.addEventListener('resize', () => {
@@ -102,7 +107,7 @@ function initSnowfall() {
     for (const f of flakes) {
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(248, 250, 252, ${f.opacity})`;
+      ctx.fillStyle = `rgba(255, 249, 245, ${f.opacity})`;
       ctx.fill();
 
       f.y += f.speedY;
@@ -121,7 +126,7 @@ function initSnowfall() {
   requestAnimationFrame(draw);
 }
 
-/* 5. Scroll Reveal Observer */
+/* 5. Scroll Reveal */
 function initScrollReveal() {
   const items = document.querySelectorAll('.reveal-on-scroll');
   if (!items.length) return;
@@ -151,19 +156,16 @@ function initCountdown() {
   const targetYearEl = document.getElementById('target-year');
   const titleEl = document.getElementById('countdown-title');
 
-  const now = new Date();
-  const nextYear = now.getFullYear() + 1;
+  const nextYear = new Date().getFullYear() + 1;
   if (targetYearEl) targetYearEl.textContent = String(nextYear);
-
   const targetDate = new Date(nextYear, 0, 1, 0, 0, 0).getTime();
-
   const pad = (n) => String(n).padStart(2, '0');
 
   function update() {
     const diff = targetDate - Date.now();
     if (diff <= 0) {
-      if (titleEl) titleEl.textContent = `Happy New Year ${nextYear}!`;
-      if (heroTextEl) heroTextEl.textContent = `Happy New Year ${nextYear}!`;
+      if (titleEl) titleEl.textContent = `Happy New Year ${nextYear}, My Love!`;
+      if (heroTextEl) heroTextEl.textContent = `Happy New Year ${nextYear}, My Love!`;
       [daysEl, hoursEl, minsEl, secsEl].forEach((el) => {
         if (el) el.textContent = '00';
       });
@@ -180,7 +182,7 @@ function initCountdown() {
     if (minsEl) minsEl.textContent = pad(mins);
     if (secsEl) secsEl.textContent = pad(secs);
     if (heroTextEl) {
-      heroTextEl.textContent = `${days}d ${pad(hours)}h ${pad(mins)}m ${pad(secs)}s until ${nextYear}`;
+      heroTextEl.textContent = `${days}d ${pad(hours)}h ${pad(mins)}m ${pad(secs)}s until our ${nextYear}`;
     }
   }
 
@@ -188,7 +190,7 @@ function initCountdown() {
   setInterval(update, 1000);
 }
 
-/* 7. Interactive Fireworks Canvas */
+/* 7. Romantic Fireworks Canvas */
 function initFireworks(reducedMotion) {
   const section = document.getElementById('new-year');
   const canvas = document.getElementById('fireworks-canvas');
@@ -199,7 +201,7 @@ function initFireworks(reducedMotion) {
   let particles = [];
   let running = false;
 
-  const palette = ['#fbbf24', '#fde68a', '#ef4444', '#38bdf8', '#e2e8f0', '#4ade80'];
+  const palette = ['#fde68a', '#fbbf24', '#fb7185', '#f43f5e', '#fff1f2', '#fcd34d'];
 
   function resize() {
     canvas.width = section.clientWidth;
@@ -210,11 +212,11 @@ function initFireworks(reducedMotion) {
 
   function createBurst(x, y) {
     if (reducedMotion) return;
-    const count = 42;
+    const count = 40;
     const color = palette[Math.floor(Math.random() * palette.length)];
     for (let i = 0; i < count; i++) {
       const angle = (Math.PI * 2 * i) / count + Math.random() * 0.2;
-      const speed = Math.random() * 4.2 + 1.6;
+      const speed = Math.random() * 4 + 1.5;
       particles.push({
         x,
         y,
@@ -223,7 +225,7 @@ function initFireworks(reducedMotion) {
         alpha: 1,
         decay: Math.random() * 0.018 + 0.014,
         color,
-        size: Math.random() * 2.4 + 1.5,
+        size: Math.random() * 2.2 + 1.4,
       });
     }
     if (!running) {
@@ -239,7 +241,7 @@ function initFireworks(reducedMotion) {
     for (const p of particles) {
       p.x += p.vx;
       p.y += p.vy;
-      p.vy += 0.045;
+      p.vy += 0.04;
       p.alpha -= p.decay;
 
       ctx.globalAlpha = Math.max(p.alpha, 0);
@@ -257,20 +259,18 @@ function initFireworks(reducedMotion) {
     }
   }
 
-  function celebratorySalvo() {
+  function salvo() {
     const w = canvas.width;
     const h = canvas.height;
-    createBurst(w * 0.28, h * 0.32);
-    setTimeout(() => createBurst(w * 0.72, h * 0.28), 220);
-    setTimeout(() => createBurst(w * 0.5, h * 0.22), 450);
+    createBurst(w * 0.28, h * 0.3);
+    setTimeout(() => createBurst(w * 0.72, h * 0.28), 240);
+    setTimeout(() => createBurst(w * 0.5, h * 0.22), 480);
   }
 
-  if (launchBtn) {
-    launchBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      celebratorySalvo();
-    });
-  }
+  launchBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    salvo();
+  });
 
   section.addEventListener('click', (e) => {
     if (e.target.closest('button, a')) return;
@@ -281,7 +281,7 @@ function initFireworks(reducedMotion) {
   const observer = new IntersectionObserver(
     (entries) => {
       if (entries[0].isIntersecting) {
-        celebratorySalvo();
+        salvo();
         observer.disconnect();
       }
     },
@@ -290,10 +290,9 @@ function initFireworks(reducedMotion) {
   observer.observe(section);
 }
 
-/* 8. Interactive Digital Message Cards */
+/* 8. Little Love Notes (3D Flip) */
 function initFlipCards() {
-  const cards = document.querySelectorAll('.flip-card');
-  cards.forEach((card) => {
+  document.querySelectorAll('.flip-card').forEach((card) => {
     const toggle = () => {
       const flipped = card.classList.toggle('is-flipped');
       card.setAttribute('aria-pressed', String(flipped));
@@ -308,101 +307,7 @@ function initFlipCards() {
   });
 }
 
-/* 9. Personalized Holiday Wishes */
-function initWishWall() {
-  const form = document.getElementById('wish-form');
-  const nameInput = document.getElementById('wish-name');
-  const textInput = document.getElementById('wish-text');
-  const wall = document.getElementById('wish-wall');
-  const countBadge = document.getElementById('wish-count');
-  const chips = document.querySelectorAll('.btn-wish-chip');
-
-  if (!form || !wall) return;
-
-  const STORAGE_KEY = 'holiday_wishes_v1';
-  const defaultWishes = [
-    {
-      name: 'Elena & Marco',
-      text: 'Wishing everyone a season filled with warm hugs, good food, and joyful laughter!',
-    },
-    {
-      name: 'Auntie Clara',
-      text: 'May the Christmas star guide your family to peace and bright blessings in 2027.',
-    },
-    {
-      name: 'Sam',
-      text: 'Cheers to new beginnings, great health, and unforgettable memories ahead!',
-    },
-  ];
-
-  let wishes = defaultWishes;
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed) && parsed.length > 0) wishes = parsed;
-    }
-  } catch {
-    wishes = defaultWishes;
-  }
-
-  function render() {
-    wall.innerHTML = '';
-    wishes.forEach((w) => {
-      const item = document.createElement('div');
-      item.className = 'wish-item';
-
-      const author = document.createElement('div');
-      author.className = 'wish-author';
-      author.textContent = w.name;
-
-      const body = document.createElement('p');
-      body.className = 'wish-body';
-      body.textContent = w.text;
-
-      item.appendChild(author);
-      item.appendChild(body);
-      wall.appendChild(item);
-    });
-
-    if (countBadge) {
-      countBadge.textContent = `${wishes.length} ${wishes.length === 1 ? 'Wish' : 'Wishes'}`;
-    }
-  }
-
-  chips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      textInput.value = chip.dataset.wish || '';
-      textInput.focus();
-    });
-  });
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = nameInput.value.trim();
-    const text = textInput.value.trim();
-    if (!name || !text) {
-      form.classList.add('was-validated');
-      return;
-    }
-
-    wishes.unshift({ name, text });
-    if (wishes.length > 20) wishes = wishes.slice(0, 20);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
-    } catch {
-      // Ignore storage quota errors
-    }
-
-    render();
-    form.reset();
-    form.classList.remove('was-validated');
-  });
-
-  render();
-}
-
-/* 10. Festive Photo Gallery & Lightbox */
+/* 9. Our Memories Photo Gallery & Lightbox */
 function initGallery() {
   const grid = document.getElementById('gallery-grid');
   const modalEl = document.getElementById('lightboxModal');
@@ -415,16 +320,16 @@ function initGallery() {
   if (!grid || !modalEl) return;
 
   const photos = [
-    { src: 'assets/images/0624f579-8a7b-47b4-8741-09d4936af46e.jpeg', caption: 'Warm Holiday Gathering' },
-    { src: 'assets/images/0a9e0b0e-820d-45c5-a58d-bd9ebb695171.jpeg', caption: 'Festive Smiles & Joy' },
-    { src: 'assets/images/605d65a3-ebae-4689-a6fd-058813cf65a3.jpeg', caption: 'Season of Togetherness' },
-    { src: 'assets/images/725c18f2-d4c7-44de-803a-46e4145c28e1.jpeg', caption: 'Golden Holiday Glow' },
-    { src: 'assets/images/78027f99-66d6-4a11-b68b-0d708dd74b6e.jpeg', caption: 'Cherished Celebration' },
-    { src: 'assets/images/89ca913f-ec3d-4b0c-a079-c71d84b326a7.jpeg', caption: 'Winter Wonderland Moments' },
-    { src: 'assets/images/b5d7ced7-c8ba-42e6-9e5c-42fa35464de0.jpeg', caption: 'Sparkling Memories' },
-    { src: 'assets/images/c0ffbcf1-5d4d-4a97-b765-b46922fc85cf.jpeg', caption: 'Cheers to Great Times' },
-    { src: 'assets/images/d6e7d876-47aa-4631-9828-5ca4a2939d92.jpeg', caption: 'Heartfelt Traditions' },
-    { src: 'assets/images/f16dcf76-8cb5-4db7-afd2-0c5df69bf475.jpeg', caption: 'Unforgettable Year Together' },
+    { src: 'assets/images/0624f579-8a7b-47b4-8741-09d4936af46e.jpeg', caption: 'My favorite smile in the world' },
+    { src: 'assets/images/0a9e0b0e-820d-45c5-a58d-bd9ebb695171.jpeg', caption: 'Moments I never want to forget' },
+    { src: 'assets/images/605d65a3-ebae-4689-a6fd-058813cf65a3.jpeg', caption: 'Pure happiness with you' },
+    { src: 'assets/images/725c18f2-d4c7-44de-803a-46e4145c28e1.jpeg', caption: 'Every day feels warmer together' },
+    { src: 'assets/images/78027f99-66d6-4a11-b68b-0d708dd74b6e.jpeg', caption: 'You & me, always' },
+    { src: 'assets/images/89ca913f-ec3d-4b0c-a079-c71d84b326a7.jpeg', caption: 'Little adventures side by side' },
+    { src: 'assets/images/b5d7ced7-c8ba-42e6-9e5c-42fa35464de0.jpeg', caption: 'My favorite place to be' },
+    { src: 'assets/images/c0ffbcf1-5d4d-4a97-b765-b46922fc85cf.jpeg', caption: 'Cheers to us and our story' },
+    { src: 'assets/images/d6e7d876-47aa-4631-9828-5ca4a2939d92.jpeg', caption: 'Still falling for you every day' },
+    { src: 'assets/images/f16dcf76-8cb5-4db7-afd2-0c5df69bf475.jpeg', caption: 'Here’s to forever with you' },
   ];
 
   let currentIndex = 0;
@@ -480,13 +385,12 @@ function initGallery() {
   nextBtn?.addEventListener('click', () => showPhoto(currentIndex + 1));
 }
 
-/* 11. Web Audio API Christmas Instrumental Music Box (No Autoplay) */
+/* 10. Soft Romantic Music Box (No Autoplay) */
 function initMusicPlayer() {
   const toggleBtn = document.getElementById('music-toggle');
   const heroBtn = document.getElementById('hero-music-btn');
   const icon = document.getElementById('music-icon');
   const label = document.getElementById('music-label');
-
   if (!toggleBtn) return;
 
   let audioCtx = null;
@@ -494,53 +398,41 @@ function initMusicPlayer() {
   let timerId = null;
   let noteIndex = 0;
 
-  // Frequencies (Hz) for a warm "We Wish You a Merry Christmas" & "Jingle Bells" music box medley
+  // Gentle, slow-tempo Silent Night & Auld Lang Syne romantic music-box melody
   const melody = [
-    // We Wish You a Merry Christmas
-    [293.66, 0.35], [392.0, 0.35], [392.0, 0.18], [440.0, 0.18], [392.0, 0.18], [369.99, 0.18], [329.63, 0.35], [329.63, 0.35],
-    [329.63, 0.35], [440.0, 0.35], [440.0, 0.18], [493.88, 0.18], [440.0, 0.18], [392.0, 0.18], [369.99, 0.35], [293.66, 0.35],
-    [293.66, 0.35], [493.88, 0.35], [493.88, 0.18], [523.25, 0.18], [493.88, 0.18], [440.0, 0.18], [392.0, 0.35], [329.63, 0.35],
-    [293.66, 0.18], [293.66, 0.18], [329.63, 0.35], [440.0, 0.35], [369.99, 0.35], [392.0, 0.7],
-    // Jingle Bells chorus motif
-    [329.63, 0.25], [329.63, 0.25], [329.63, 0.5],
-    [329.63, 0.25], [329.63, 0.25], [329.63, 0.5],
-    [329.63, 0.25], [392.0, 0.25], [261.63, 0.35], [293.66, 0.2], [329.63, 0.7],
-    [349.23, 0.25], [349.23, 0.25], [349.23, 0.35], [349.23, 0.2],
-    [349.23, 0.25], [329.63, 0.25], [329.63, 0.25], [329.63, 0.2],
-    [392.0, 0.25], [392.0, 0.25], [349.23, 0.25], [293.66, 0.25], [261.63, 0.85],
+    // Silent Night
+    [392.0, 0.65], [440.0, 0.25], [392.0, 0.45], [329.63, 1.1],
+    [392.0, 0.65], [440.0, 0.25], [392.0, 0.45], [329.63, 1.1],
+    [587.33, 0.75], [587.33, 0.35], [493.88, 1.05],
+    [523.25, 0.75], [523.25, 0.35], [392.0, 1.05],
+    [440.0, 0.7], [440.0, 0.35], [523.25, 0.55], [493.88, 0.25], [440.0, 0.4],
+    [392.0, 0.6], [440.0, 0.25], [392.0, 0.4], [329.63, 1.15],
   ];
 
-  function playBellNote(freq, duration) {
+  function playSoftNote(freq, duration) {
     if (!audioCtx) return;
     const now = audioCtx.currentTime;
     const osc = audioCtx.createOscillator();
-    const osc2 = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
 
     osc.type = 'sine';
     osc.frequency.setValueAtTime(freq, now);
 
-    osc2.type = 'triangle';
-    osc2.frequency.setValueAtTime(freq * 2, now);
-
     gain.gain.setValueAtTime(0.001, now);
-    gain.gain.exponentialRampToValueAtTime(0.11, now + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0008, now + duration + 0.25);
+    gain.gain.exponentialRampToValueAtTime(0.09, now + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0008, now + duration + 0.4);
 
     osc.connect(gain);
-    osc2.connect(gain);
     gain.connect(audioCtx.destination);
 
     osc.start(now);
-    osc2.start(now);
-    osc.stop(now + duration + 0.28);
-    osc2.stop(now + duration + 0.28);
+    osc.stop(now + duration + 0.45);
   }
 
   function scheduleNext() {
     if (!isPlaying) return;
     const [freq, dur] = melody[noteIndex % melody.length];
-    playBellNote(freq, dur);
+    playSoftNote(freq, dur);
     noteIndex++;
     timerId = setTimeout(scheduleNext, dur * 1000);
   }
@@ -549,11 +441,11 @@ function initMusicPlayer() {
     toggleBtn.classList.toggle('is-playing', isPlaying);
     toggleBtn.setAttribute('aria-pressed', String(isPlaying));
     if (icon) icon.className = isPlaying ? 'bi bi-pause-circle-fill' : 'bi bi-music-note-beamed';
-    if (label) label.textContent = isPlaying ? 'Pause Music' : 'Play Music';
+    if (label) label.textContent = isPlaying ? 'Pause Song' : 'Play Our Song';
     if (heroBtn) {
       heroBtn.innerHTML = isPlaying
-        ? '<i class="bi bi-pause-circle me-2"></i>Pause Holiday Tune'
-        : '<i class="bi bi-volume-up me-2"></i>Play Holiday Tune';
+        ? '<i class="bi bi-pause-circle me-2"></i>Pause Our Song'
+        : '<i class="bi bi-music-note-beamed me-2"></i>Play Our Song';
     }
   }
 
@@ -579,29 +471,46 @@ function initMusicPlayer() {
   heroBtn?.addEventListener('click', toggleMusic);
 }
 
-/* 12. Share QR / Greeting Link */
-function initShareButton() {
-  const shareBtn = document.getElementById('share-btn');
-  const feedback = document.getElementById('share-feedback');
-  if (!shareBtn) return;
+/* 11. Sweet Kiss Counter & Little Note Back */
+function initSweetInteractions() {
+  const loveBtn = document.getElementById('send-love-btn');
+  const loveCountEl = document.getElementById('love-count');
+  const replyForm = document.getElementById('reply-form');
+  const replyInput = document.getElementById('reply-input');
+  const replyDisplay = document.getElementById('saved-reply-display');
 
-  shareBtn.addEventListener('click', async () => {
-    const shareData = {
-      title: 'Merry Christmas & Happy New Year!',
-      text: 'Open this digital Christmas & New Year greeting!',
-      url: window.location.href,
-    };
+  let count = Number(localStorage.getItem('romantic_kisses_v1') || '0');
+  if (loveCountEl) loveCountEl.textContent = String(count);
 
+  loveBtn?.addEventListener('click', () => {
+    count++;
+    if (loveCountEl) loveCountEl.textContent = String(count);
     try {
-      if (navigator.share) {
-        await navigator.share(shareData);
-      } else if (navigator.clipboard) {
-        await navigator.clipboard.writeText(window.location.href);
-        feedback?.classList.remove('d-none');
-        setTimeout(() => feedback?.classList.add('d-none'), 3000);
-      }
+      localStorage.setItem('romantic_kisses_v1', String(count));
     } catch {
-      // User cancelled share
+      // Ignore storage errors
     }
+  });
+
+  const savedNote = localStorage.getItem('romantic_reply_v1');
+  if (savedNote && replyDisplay) {
+    replyDisplay.textContent = `"${savedNote}"`;
+    replyDisplay.classList.remove('d-none');
+  }
+
+  replyForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = replyInput.value.trim();
+    if (!val) return;
+    try {
+      localStorage.setItem('romantic_reply_v1', val);
+    } catch {
+      // Ignore storage errors
+    }
+    if (replyDisplay) {
+      replyDisplay.textContent = `"${val}"`;
+      replyDisplay.classList.remove('d-none');
+    }
+    replyInput.value = '';
   });
 }
