@@ -448,105 +448,23 @@ function initFireworks(reducedMotion) {
   return { salvo };
 }
 
-/* 6. "Mistletoe" (Justin Bieber) Acoustic/Music-Box Instrumental (Manual Play/Pause) */
+/* 6. Spotify "Mistletoe" Floating Player Toggle */
 function initMusicPlayer() {
   const toggleBtn = document.getElementById('music-toggle');
-  const icon = document.getElementById('music-icon');
-  const label = document.getElementById('music-label');
-  if (!toggleBtn) return;
+  const drawer = document.getElementById('spotify-drawer');
+  const closeBtn = document.getElementById('close-spotify-btn');
+  if (!toggleBtn || !drawer) return;
 
-  let audioCtx = null;
-  let isPlaying = false;
-  let timerId = null;
-  let noteIndex = 0;
-
-  // "Mistletoe" (Key of A major): [melodyHz, durationSec, bassChordHz (optional)]
-  const melody = [
-    // "It's the most beautiful time of the year" (A major)
-    [554.37, 0.28, 220.0], [554.37, 0.28, 0], [493.88, 0.28, 0], [440.0, 0.42, 0],
-    [369.99, 0.28, 0], [440.0, 0.28, 0], [493.88, 0.28, 0], [440.0, 0.65, 0],
-    // "Lights fill the streets spreading so much cheer" (F#m)
-    [554.37, 0.28, 185.0], [554.37, 0.28, 0], [493.88, 0.28, 0], [440.0, 0.42, 0],
-    [369.99, 0.28, 0], [440.0, 0.28, 0], [493.88, 0.28, 0], [440.0, 0.65, 0],
-    // "I should be playing in the winter snow" (D major)
-    [554.37, 0.28, 146.83], [554.37, 0.28, 0], [493.88, 0.28, 0], [440.0, 0.32, 0],
-    [369.99, 0.28, 0], [329.63, 0.28, 0], [369.99, 0.28, 0], [440.0, 0.55, 0],
-    // "But I'mma be under the mistletoe" (E major)
-    [329.63, 0.24, 164.81], [369.99, 0.24, 0], [440.0, 0.28, 0], [493.88, 0.28, 0],
-    [554.37, 0.32, 0], [493.88, 0.24, 0], [440.0, 0.28, 0], [369.99, 0.24, 0], [440.0, 0.7, 0],
-    // "With you, shawty with you" (A -> F#m)
-    [554.37, 0.35, 220.0], [493.88, 0.28, 0], [440.0, 0.55, 0],
-    [554.37, 0.28, 185.0], [493.88, 0.28, 0], [440.0, 0.65, 0],
-    // "With you, shawty with you" (D -> E)
-    [554.37, 0.35, 146.83], [493.88, 0.28, 0], [440.0, 0.55, 0],
-    [554.37, 0.28, 164.81], [493.88, 0.28, 0], [440.0, 0.65, 0],
-    // "With you, under the mistletoe" (A)
-    [554.37, 0.35, 220.0], [493.88, 0.28, 0], [440.0, 0.45, 0],
-    [369.99, 0.25, 0], [440.0, 0.25, 0], [493.88, 0.28, 0], [440.0, 0.95, 0],
-  ];
-
-  function playNote(freq, duration, bassFreq) {
-    if (!audioCtx) return;
-    const now = audioCtx.currentTime;
-
-    // Warm acoustic-chime melody
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(freq, now);
-
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.exponentialRampToValueAtTime(0.085, now + 0.025);
-    gain.gain.exponentialRampToValueAtTime(0.0008, now + duration + 0.25);
-
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start(now);
-    osc.stop(now + duration + 0.28);
-
-    // Soft warm bass pluck on chord changes
-    if (bassFreq > 0) {
-      const bassOsc = audioCtx.createOscillator();
-      const bassGain = audioCtx.createGain();
-      bassOsc.type = 'sine';
-      bassOsc.frequency.setValueAtTime(bassFreq, now);
-
-      bassGain.gain.setValueAtTime(0.001, now);
-      bassGain.gain.exponentialRampToValueAtTime(0.06, now + 0.03);
-      bassGain.gain.exponentialRampToValueAtTime(0.0008, now + 1.1);
-
-      bassOsc.connect(bassGain);
-      bassGain.connect(audioCtx.destination);
-      bassOsc.start(now);
-      bassOsc.stop(now + 1.15);
-    }
-  }
-
-  function scheduleNext() {
-    if (!isPlaying) return;
-    const [freq, dur, bass] = melody[noteIndex % melody.length];
-    playNote(freq, dur, bass);
-    noteIndex++;
-    timerId = setTimeout(scheduleNext, dur * 1000);
+  function setOpen(open) {
+    drawer.classList.toggle('is-hidden', !open);
+    toggleBtn.classList.toggle('is-playing', open);
+    toggleBtn.setAttribute('aria-pressed', String(open));
   }
 
   toggleBtn.addEventListener('click', () => {
-    if (!audioCtx) {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new AudioCtx();
-    }
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-
-    isPlaying = !isPlaying;
-    if (isPlaying) {
-      scheduleNext();
-    } else if (timerId) {
-      clearTimeout(timerId);
-    }
-
-    toggleBtn.classList.toggle('is-playing', isPlaying);
-    toggleBtn.setAttribute('aria-pressed', String(isPlaying));
-    if (icon) icon.className = isPlaying ? 'bi bi-pause-circle-fill me-1' : 'bi bi-music-note-beamed me-1';
-    if (label) label.textContent = isPlaying ? 'Pause' : 'Mistletoe';
+    const isCurrentlyHidden = drawer.classList.contains('is-hidden');
+    setOpen(isCurrentlyHidden);
   });
+
+  closeBtn?.addEventListener('click', () => setOpen(false));
 }
